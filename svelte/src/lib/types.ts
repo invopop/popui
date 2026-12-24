@@ -375,6 +375,8 @@ export interface BaseDropdownProps {
 
   export interface CommentActionProps {
     icon: IconSource
+    /** Takes the icon's place on hover and focus, to show what a click does. */
+    hoverIcon?: IconSource
     /** Names the button, and shows in its tooltip. */
     label: string
     /** For a button that turns something on and off. */
@@ -434,7 +436,7 @@ export interface BaseDropdownProps {
     references?: CommentReference[]
     important?: boolean
     resolved?: boolean
-    /** Explains the resolved tick in its tooltip. The tick only shows with it. */
+    /** Who resolved it and when, for the tick's tooltip. The tick needs this or onReopen to show. */
     resolvedLabel?: string
     /** Makes the comment a link. */
     href?: string
@@ -450,7 +452,7 @@ export interface BaseDropdownProps {
     onSave?: (body: string) => boolean | Promise<boolean>
     /** Offers flagging as important, or removing the flag. */
     onFlag?: () => unknown
-    /** Offers reopening. */
+    /** Makes the resolved tick a button that reopens the comment. */
     onReopen?: () => unknown
     /** The text formatted, such as Markdown as HTML. */
     children?: Snippet

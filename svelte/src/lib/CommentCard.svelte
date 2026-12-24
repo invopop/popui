@@ -1,6 +1,6 @@
 <script lang="ts">
   import clsx from 'clsx'
-  import { Edit, Flag, Tick } from '@invopop/ui-icons'
+  import { Close, Edit, Flag, Tick } from '@invopop/ui-icons'
   import CommentAction from './CommentAction.svelte'
   import CommentForm from './CommentForm.svelte'
   import ProfileAvatar from './ProfileAvatar.svelte'
@@ -42,6 +42,10 @@
     if (!onFlag) return 'Important'
     return important ? 'Remove flag' : 'Flag as important'
   })
+
+  let resolvedTooltip = $derived(
+    [resolvedLabel, onReopen && 'Click to reopen'].filter(Boolean).join(' · ')
+  )
 
   async function save(text: string): Promise<boolean> {
     const saved = !!(await onSave?.(text))
@@ -122,11 +126,13 @@
             />
           </span>
         {/if}
-        {#if resolved && resolvedLabel}
+        {#if resolved && resolvedTooltip}
           <CommentAction
             icon={Tick}
-            label={resolvedLabel}
-            class="bg-background-success text-icon-success"
+            hoverIcon={Close}
+            label={resolvedTooltip}
+            class="bg-background-success text-icon-success hover:bg-background-success"
+            onclick={onReopen ? () => run(onReopen) : undefined}
             data-comment-card-resolved
           />
         {/if}
@@ -169,17 +175,6 @@
           </span>
         {/if}
       </div>
-    {/if}
-    {#if onReopen}
-      <button
-        type="button"
-        class="self-start text-sm font-medium text-foreground-accent underline-offset-2 hover:underline"
-        disabled={busy}
-        onclick={() => run(onReopen)}
-        data-comment-card-reopen
-      >
-        Reopen
-      </button>
     {/if}
   </div>
 </div>

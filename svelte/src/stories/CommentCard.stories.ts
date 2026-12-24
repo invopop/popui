@@ -42,11 +42,11 @@ export const Important: Story = { args: { important: true } }
 export const OwnImportant: Story = { args: { important: true, onSave: done, onFlag: done } }
 
 export const Resolved: Story = {
-  args: { resolved: true, resolvedLabel: 'Resolved by Marc Dubois, Dec 22', onReopen: done }
+  args: { resolved: true, resolvedLabel: 'Marc Dubois, Dec 22', onReopen: done }
 }
 
 export const ResolvedReadOnly: Story = {
-  args: { resolved: true, important: true, resolvedLabel: 'Resolved by Marc Dubois, Dec 22' }
+  args: { resolved: true, important: true, resolvedLabel: 'Marc Dubois, Dec 22' }
 }
 
 export const Link: Story = { args: { href: '#thread', replies: 3 } }

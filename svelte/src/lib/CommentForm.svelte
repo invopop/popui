@@ -9,8 +9,8 @@
   let {
     value = '',
     placeholder = '',
-    label = placeholder,
     submitLabel = 'Comment',
+    label = placeholder || submitLabel,
     rows = 3,
     autofocus = false,
     secondary,
@@ -40,25 +40,30 @@
   async function send(to: CommentFormProps['onSubmit']) {
     if (disabled) return
     sending = true
-    let sent = false
     try {
-      sent = await to(body.trim())
+      const sent = await to(body.trim())
+      // An edit keeps what was saved.
+      if (sent && !value) body = ''
     } finally {
       sending = false
-    }
-    if (sent && !onCancel) {
-      body = ''
       // Sending disables the field, which takes its focus away.
       await tick()
-      field?.focus()
+      field?.focus({ preventScroll: true })
     }
   }
 
+  // Not while sending, which would finish after the form is gone, or over
+  // another one opened since.
+  function cancel() {
+    if (!sending) onCancel?.()
+  }
+
   function onkeydown(event: KeyboardEvent) {
-    // Shift and Enter breaks the line. While composing, as in Japanese, Enter
-    // only accepts the text.
-    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) submit(event)
-    if (event.key === 'Escape') onCancel?.()
+    // While composing, as in Japanese, the keys are for the text's conversion.
+    if (event.isComposing) return
+    // Shift and Enter breaks the line.
+    if (event.key === 'Enter' && !event.shiftKey) submit(event)
+    if (event.key === 'Escape') cancel()
   }
 </script>
 
@@ -76,7 +81,7 @@
   />
   <div class="flex items-center justify-end gap-2" data-comment-form-buttons>
     {#if onCancel}
-      <BaseButton onclick={onCancel} data-comment-form-cancel>Cancel</BaseButton>
+      <BaseButton disabled={sending} onclick={cancel} data-comment-form-cancel>Cancel</BaseButton>
     {/if}
     {#if secondary}
       <BaseButton

@@ -158,7 +158,7 @@
         >
           {#if children}{@render children()}{:else}{body}{/if}
         </div>
-        {#each references as reference (reference.text)}
+        {#each references as reference}
           <span
             class={clsx('text-sm text-foreground-default-secondary break-all', {
               'font-mono': reference.code

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Tooltip, TooltipProvider } from '$lib/tooltip'
-  import { onMount, onDestroy } from 'svelte'
+  import { onMount } from 'svelte'
   import type { Snippet } from 'svelte'
 
   let {
@@ -22,10 +22,7 @@
 
   onMount(() => {
     window.addEventListener('scroll', handleScroll, true)
-  })
-
-  onDestroy(() => {
-    window.removeEventListener('scroll', handleScroll, true)
+    return () => window.removeEventListener('scroll', handleScroll, true)
   })
 </script>
 

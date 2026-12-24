@@ -1,5 +1,5 @@
 /* The button puts these together as it runs, where Tailwind can't find them. */
-@source inline('[&_svg]:text-icon-{critical,success}');
+@source inline('[&_svg]:{,!}text-icon-{critical,success}');
 
 /**
  * PopUI Tailwind v4 Theme Configuration

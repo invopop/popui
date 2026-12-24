@@ -391,7 +391,7 @@ export interface BaseDropdownProps {
     /** The text the field starts with, such as the comment being edited. */
     value?: string
     placeholder?: string
-    /** Names the field for screen readers. The placeholder by default. */
+    /** Names the field for screen readers. By default the placeholder, or else submitLabel. */
     label?: string
     submitLabel?: string
     rows?: number

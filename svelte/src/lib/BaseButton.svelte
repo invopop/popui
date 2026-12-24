@@ -1,4 +1,5 @@
 <script lang="ts">
+  import clsx from 'clsx'
   import type { BaseButtonProps } from '$lib/types.ts'
   import Button from './button/button.svelte'
 
@@ -11,6 +12,7 @@
     disabled = false,
     size = 'md',
     dangerIcon = false,
+    successIcon = false,
     shortcut = false,
     fullwidth = false,
     notification = false,
@@ -22,7 +24,9 @@
     ...rest
   }: BaseButtonProps = $props()
 
-  let iconClass = $derived(dangerIcon ? 'text-icon-critical' : '')
+  let iconClass = $derived(
+    clsx({ 'text-icon-critical': dangerIcon, 'text-icon-success': successIcon && !dangerIcon })
+  )
   let fullWidthClass = $derived(fullwidth ? 'w-full' : '')
   let buttonProps = $derived({
     variant,

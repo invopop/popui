@@ -13,6 +13,7 @@
     value = $bindable(''),
     rows = 4,
     oninput,
+    ref = $bindable(null),
     ...rest
   }: InputTextareaProps = $props()
 
@@ -43,6 +44,7 @@
     <InputLabel {id} {label} />
   {/if}
   <textarea
+    bind:this={ref}
     {id}
     {placeholder}
     {value}

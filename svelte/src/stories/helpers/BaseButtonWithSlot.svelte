@@ -11,6 +11,7 @@
     variant?: ButtonVariant
     size?: 'sm' | 'md' | 'lg'
     dangerIcon?: boolean
+    successIcon?: boolean
     shortcut?: boolean
     fullwidth?: boolean
     notification?: boolean
@@ -26,6 +27,7 @@
     variant = 'outline',
     size = 'md',
     dangerIcon = false,
+    successIcon = false,
     shortcut = false,
     fullwidth = false,
     notification = false,
@@ -37,6 +39,7 @@
 {#if slot}
   <BaseButton
     {dangerIcon}
+    {successIcon}
     {disabled}
     {icon}
     {iconPosition}
@@ -53,6 +56,7 @@
 {:else}
   <BaseButton
     {dangerIcon}
+    {successIcon}
     {disabled}
     {icon}
     {iconPosition}

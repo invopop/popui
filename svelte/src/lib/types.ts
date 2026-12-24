@@ -222,6 +222,7 @@ export interface AlertDialogProps {
     disabled?: boolean;
     size?: 'sm' | 'md' | 'lg';
     dangerIcon?: boolean;
+    successIcon?: boolean
     shortcut?: boolean;
     fullwidth?: boolean;
     notification?: boolean;
@@ -370,6 +371,91 @@ export interface BaseDropdownProps {
     hideRadio?: boolean;
     footer?: Snippet;
     onchange?: (checked: boolean) => void;
+  }
+
+  export interface CommentActionProps {
+    icon: IconSource
+    /** Names the button, and shows in its tooltip. */
+    label: string
+    /** For a button that turns something on and off. */
+    pressed?: boolean
+    /** Without it the button only shows a state. */
+    onclick?: () => void
+    class?: string
+    [key: `data-${string}`]: unknown
+  }
+
+  export interface CommentFormProps {
+    /** The text the field starts with, such as the comment being edited. */
+    value?: string
+    placeholder?: string
+    /** Names the field for screen readers. The placeholder by default. */
+    label?: string
+    submitLabel?: string
+    rows?: number
+    autofocus?: boolean
+    /** A second way to send the text, with a button of its own. */
+    secondary?: CommentFormSecondary
+    /** Gets the text, trimmed, and says whether it was sent. The field keeps it if not. */
+    onSubmit: (body: string) => boolean | Promise<boolean>
+    /** With it there's a Cancel button, and Escape cancels too. */
+    onCancel?: () => void
+    class?: string
+    [key: `data-${string}`]: unknown
+  }
+
+  export interface CommentFormSecondary {
+    label: string
+    icon?: IconSource
+    /** Shows the icon in green. */
+    successIcon?: boolean
+    onSubmit: CommentFormProps['onSubmit']
+  }
+
+  /** What a comment points to. `code` is for technical names, such as a field's path. */
+  export interface CommentReference {
+    text: string
+    code?: boolean
+  }
+
+  export interface CommentCardProps {
+    author: string
+    /** Shows on hovering the author's name. */
+    authorTitle?: string
+    picture?: string
+    /** Stands for authors who aren't people, when there's no picture. */
+    icon?: IconSource
+    /** When it was written, as it should read. */
+    date: string
+    /** The same moment in ISO 8601, for machines and on hover. */
+    datetime?: string
+    /** The text as written, which is what's edited. */
+    body: string
+    references?: CommentReference[]
+    important?: boolean
+    resolved?: boolean
+    /** Explains the resolved tick in its tooltip. The tick only shows with it. */
+    resolvedLabel?: string
+    /** Makes the comment a link. */
+    href?: string
+    /** The text as the link reads it out. The body by default. */
+    linkLabel?: string
+    /** How many replies to mention, where they don't show. */
+    replies?: number
+    /** Cuts the text at two lines. */
+    clamp?: boolean
+    /** Marks a comment just added, for a moment. */
+    highlighted?: boolean
+    /** Offers editing. Gets the new text, and says whether it was saved. */
+    onSave?: (body: string) => boolean | Promise<boolean>
+    /** Offers flagging as important, or removing the flag. */
+    onFlag?: () => unknown
+    /** Offers reopening. */
+    onReopen?: () => unknown
+    /** The text formatted, such as Markdown as HTML. */
+    children?: Snippet
+    class?: string
+    [key: `data-${string}`]: unknown
   }
 
   export interface CardRelationProps {
@@ -615,6 +701,7 @@ export interface BaseDropdownProps {
     disabled?: boolean;
     value?: string | number;
     rows?: number;
+    ref?: HTMLTextAreaElement | null
     oninput?: (value: string) => void;
     [key: string]: any
   }

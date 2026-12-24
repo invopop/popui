@@ -5,9 +5,12 @@
 
   let {
     delayDuration = 700,
+    disableHoverableContent = false,
     children
   }: {
     delayDuration?: number
+    /** Closes it as soon as the pointer leaves the trigger, even for the tooltip itself. */
+    disableHoverableContent?: boolean
     children: Snippet
   } = $props()
 
@@ -26,7 +29,7 @@
   })
 </script>
 
-<TooltipProvider {delayDuration}>
+<TooltipProvider {delayDuration} {disableHoverableContent}>
   <Tooltip bind:open={isOpen}>
     {@render children()}
   </Tooltip>

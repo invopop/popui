@@ -203,6 +203,10 @@
 
   let iconSize = $derived(shortcut ? 'size-3' : 'size-4')
 
+  // Beside the variant's own icon color, for cn() to keep only this one. Those
+  // of icon-only buttons are important.
+  let iconColorClass = $derived(iconClass && `[&_svg]:${iconOnly ? '!' : ''}${iconClass}`)
+
   // For icon-right, we need to reverse the padding
   let paddingClass = $derived(
     iconPosition === 'right' && hasIcon ? (size === 'lg' ? 'pl-3 pr-2' : 'pl-2 pr-1.5') : ''
@@ -211,7 +215,7 @@
 
 {#snippet iconElement()}
   {#if icon}
-    <div class={cn('relative z-10', iconClass && `[&_svg]:${iconClass}`)}>
+    <div class="relative z-10">
       <Icon src={icon} class={iconSize} />
     </div>
   {/if}
@@ -270,6 +274,7 @@
       'group/button',
       iconPosition === 'right' && 'flex-row-reverse',
       paddingClass,
+      iconColorClass,
       className
     )}
     href={disabled ? undefined : href}
@@ -290,6 +295,7 @@
       'group/button',
       iconPosition === 'right' && 'flex-row-reverse',
       paddingClass,
+      iconColorClass,
       className
     )}
     {type}

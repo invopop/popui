@@ -6,7 +6,7 @@ import MarginDecorator from './decorartors/MarginDecorator.svelte'
 import MaxWidthSmDecorator from './decorartors/MaxWidthSmDecorator.svelte'
 import { Cog6Tooth } from '@steeze-ui/heroicons'
 import DarkBackgroundDecorator from './decorartors/DarkBackgroundDecorator.svelte'
-import { Close, Add, Enter } from '@invopop/ui-icons'
+import { Close, Add, Enter, Tick } from '@invopop/ui-icons'
 
 const meta = {
   title: 'Components/BaseButton',
@@ -342,6 +342,16 @@ export const WithDangerIcon: Story = {
     icon: Close,
     variant: 'outline',
     dangerIcon: true
+  }
+}
+
+// Success Icon styling
+export const WithSuccessIcon: Story = {
+  args: {
+    slot: 'Resolve',
+    icon: Tick,
+    variant: 'outline',
+    successIcon: true
   }
 }
 

@@ -12,6 +12,8 @@ import ButtonSearch from './ButtonSearch.svelte'
 import ButtonUuidCopy from './ButtonUuidCopy.svelte'
 import CardCheckbox from './CardCheckbox.svelte'
 import CardRelation from './CardRelation.svelte'
+import CommentCard from './CommentCard.svelte'
+import CommentForm from './CommentForm.svelte'
 import CompanySelector from './CompanySelector.svelte'
 import CounterWidget from './CounterWidget.svelte'
 import DataListItem from './DataListItem.svelte'
@@ -141,6 +143,8 @@ export {
   ButtonUuidCopy,
   CardCheckbox,
   CardRelation,
+  CommentCard,
+  CommentForm,
   CompanySelector,
   CounterWidget,
   DataListItem,

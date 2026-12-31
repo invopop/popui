@@ -386,6 +386,7 @@ export interface CardDeckProps<T = any> {
    * Makes each card a link to the returned URL. The whole card becomes the link, so its content
    * must not hold interactive controls (buttons, menus, inputs, other links): nesting them in a link
    * is invalid HTML and gives keyboard and screen reader users two overlapping targets.
+   * Return `undefined` for a card that isn't a link; any string, the empty one included, makes a link.
    */
   href?: (item: T) => string | undefined
   /** Caps the height of the cards (any CSS length, e.g. `20rem`) and scrolls them under the head, fading the edges with more to show. */

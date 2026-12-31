@@ -109,8 +109,9 @@
          value) stays with its item when the list is filtered or reordered. -->
     {#each items as item, index (item)}
       {@const cardHref = href?.(item)}
+      {@const isLink = cardHref !== undefined}
       <svelte:element
-        this={cardHref ? 'a' : 'div'}
+        this={isLink ? 'a' : 'div'}
         href={cardHref}
         data-card-deck-card
         class={cn(
@@ -119,7 +120,7 @@
             // The inputs' focus border, doubled by an inset ring: both sit
             // inside the card, where a scrolling list can't clip them.
             'hover:border-border-default-secondary focus-visible:outline-none focus-visible:border-border-selected-bold focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-border-selected-bold':
-              !!cardHref
+              isLink
           }
         )}
       >
